@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Review;
 use App\Models\Book;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\ReviewUpdateRequest;
 
 class ReviewController extends Controller
 {
@@ -33,4 +34,33 @@ class ReviewController extends Controller
 
     return back();
 }
+
+    public function edit(Review $review)
+    {
+        $this->authorize('update', $review);
+
+        return view('reviews.edit', compact('review'));
+    }
+
+    public function update(ReviewUpdateRequest $request, Review $review)
+    {
+        $this->authorize('update', $review);
+
+
+        $review->update($validated);
+
+        return redirect()
+        ->route('books.show', $review->book_id)
+        ->with('success', 'レビューを更新しました。');
+    }
+
+    public function destroy(Review $review)
+    {
+        $this->authorize('delete', $review);
+
+        $review->delete();
+
+        return redirect()->back()
+            ->with('success', 'レビューを削除しました。');
+    }
 }
