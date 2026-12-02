@@ -10,18 +10,17 @@ class FavoriteController extends Controller
 {
     //
     public function index()
-{
-    $books = Auth::user()->favorites()
-        ->with('book')
-        ->get();
+    {
+        $books = Auth::user()->favoriteBooks()
+            ->paginate(10);
 
-    return view('favorites.index', compact('books'));
-}
+        return view('favorites.index', compact('books'));
+    }
 
     public function toggle(Book $book)
-{
-    Auth::user()->favoriteBooks()->toggle($book->id);
+    {
+        Auth::user()->favoriteBooks()->toggle($book->id);
 
-    return back();
-}
+        return back();
+    }
 }

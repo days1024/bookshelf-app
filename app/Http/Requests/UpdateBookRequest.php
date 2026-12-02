@@ -31,14 +31,15 @@ class UpdateBookRequest extends FormRequest
             'isbn' => [
                 'required',
                 'string',
+                'digits:13',
                 Rule::unique('books', 'isbn')->ignore($book->id),
             ],
 
-            'published_date' => ['required', 'date'],
+            'published_date' => ['nullable', 'date'],
             'description' => ['nullable', 'string'],
-            'image_url' => ['nullable', 'string', 'max:255'],
-            'genres' => ['required', 'array'],
-            'genres.*' => ['exists:genres,id'],
+            'image_url' => ['nullable', 'url'],
+            'genres' => ['required', 'array', 'min:1'],
+            'genres.*' => ['integer', 'exists:genres,id'],
         ];
     }
 }

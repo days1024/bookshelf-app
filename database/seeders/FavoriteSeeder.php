@@ -53,7 +53,7 @@ class FavoriteSeeder extends Seeder
                 ->pluck('id')
                 ->toArray();
 
-            $user->favorites()->syncWithoutDetaching($bookIds);
+            $user->favoriteBooks()->syncWithoutDetaching($bookIds);
         }
         
     }

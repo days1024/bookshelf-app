@@ -8,6 +8,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use App\Models\Book;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
 {
@@ -45,10 +46,9 @@ class User extends Authenticatable
     ];
 
     public function favorites()
-{
-    return $this->belongsToMany(Book::class, 'favorites')
-        ->withTimestamps();
-}
+    {
+        return $this->hasMany(Favorite::class);
+    }
 
 public function reviewLikes()
 {
@@ -74,6 +74,11 @@ public function likedReviews()
         'user_id',
         'review_id'
     )->withTimestamps();
+}
+
+public function readingPlans(): HasMany
+{
+    return $this->hasMany(ReadingPlan::class);
 }
 
 }
