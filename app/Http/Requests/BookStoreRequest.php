@@ -13,27 +13,26 @@ class BookStoreRequest extends FormRequest
     }
 
     public function rules(): array
-    {
-        return [
-            'title' => ['required', 'string', 'max:255'],
-            'author' => ['required', 'string', 'max:255'],
-            'isbn' => [
-                'required',
-                'string',
-                'max:20',
-                Rule::unique('books', 'isbn'),
-            ],
-            'published_at' => ['nullable', 'date'],
-            'description' => ['nullable', 'string'],
-            'image_url' => ['nullable', 'url'],
-            'genre_ids' => ['nullable', 'array'],
-            'genre_ids.*' => [
-                'integer',
-                'exists:genres,id',
-            ],
-        ];
-    }
-
+{
+    return [
+        'title' => ['required', 'string', 'max:255'],
+        'author' => ['required', 'string', 'max:255'],
+        'isbn' => [
+            'required',
+            'string',
+            'digits:13',
+            Rule::unique('books', 'isbn'),
+        ],
+        'published_date' => ['nullable', 'date'],
+        'description' => ['nullable', 'string'],
+        'image_url' => ['nullable', 'url'],
+        'genres' => ['required', 'array', 'min:1'],
+        'genres.*' => [
+            'integer',
+            'exists:genres,id',
+        ],
+    ];
+}
     public function messages(): array
     {
         return [
@@ -44,11 +43,14 @@ class BookStoreRequest extends FormRequest
             'isbn.required' => 'ISBNを入力してください。',
             'isbn.unique' => 'このISBNはすでに登録されています。',
             'isbn.max' => 'ISBNは20文字以内で入力してください。',
-            'published_at.date' => '出版日は正しい日付で入力してください。',
+            'isbn.digits' => 'ISBNは13桁で入力してください。',
+            'published_date.date' => '出版日は正しい日付で入力してください。',
             'image_url.url' => '画像URLは正しい形式で入力してください。',
-            'genre_ids.array' => 'ジャンルは配列で指定してください。',
-            'genre_ids.*.integer' => 'ジャンルIDは整数で指定してください。',
-            'genre_ids.*.exists' => '存在しないジャンルが指定されています。',
-        ];
+            'genres.required' => 'ジャンルを1つ以上選択してください。',
+            'genres.min' => 'ジャンルを1つ以上選択してください。',
+            'genres.array' => 'ジャンルは配列で指定してください。',
+            'genres.*.integer' => 'ジャンルIDは整数で指定してください。',
+            'genres.*.exists' => '存在しないジャンルが指定されています。',
+            ];
     }
 }

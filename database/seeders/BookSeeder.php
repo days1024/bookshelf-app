@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\User;
 use App\Models\Book;
 use App\Models\Genre;
 
@@ -15,6 +16,7 @@ class BookSeeder extends Seeder
     public function run(): void
     {
         //
+        $users = User::all();
         $books = [
             [
                 'title' => '吾輩は猫である',
@@ -121,6 +123,7 @@ class BookSeeder extends Seeder
             $book = Book::firstOrCreate(
                 ['isbn' => $data['isbn']],
                 [
+                    'user_id' => $users->random()->id,
                     'title' => $data['title'],
                     'author' => $data['author'],
                     'published_at' => $data['published_at'],
@@ -128,6 +131,10 @@ class BookSeeder extends Seeder
                     'image_url' => $data['image_url'],
                 ]
             );
+
+            $book->update([
+                'user_id' => $users->random()->id,
+            ]);
 
             $genreIds = Genre::whereIn('name', $data['genres'])
                 ->pluck('id');

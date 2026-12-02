@@ -13,13 +13,16 @@ return new class extends Migration
     {
         Schema::create('books', function (Blueprint $table) {
         $table->id();
-
+        $table->foreignId('user_id')
+            ->nullable()
+            ->constrained()
+            ->nullOnDelete();
         $table->string('title');
         $table->string('author');
         $table->string('isbn')->unique();
-        $table->date('published_at');
-        $table->text('description');
-        $table->string('image_url');
+        $table->date('published_at')->nullable();
+        $table->text('description')->nullable();
+        $table->string('image_url')->nullable();
 
         $table->timestamps();
     });

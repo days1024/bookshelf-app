@@ -3,39 +3,37 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class ReviewUpdateRequest extends FormRequest
 {
-    /**
-     * このリクエストを実行できるか
-     */
+
     public function authorize(): bool
     {
         return $this->user()->can('update', $this->route('review'));
     }
 
-    /**
-     * バリデーションルール
-     */
     public function rules(): array
     {
         return [
-            'rating' => 'required|integer|min:1|max:5',
-            'comment' => 'required|string',
+            'rating' => ['required', 'integer', 'between:1,5'],
+            'comment' => ['required', 'string', 'max:1000'],
+            'book_id' => [
+                Rule::unique('reviews', 'book_id')
+                    ->where('user_id', auth()->id()),
+            ],
         ];
     }
 
-    /**
-     * エラーメッセージ
-     */
     public function messages(): array
     {
         return [
-            'rating.required' => '評価を選択してください。',
+            'rating.required' => '評価を入力してください。',
             'rating.integer' => '評価は整数で入力してください。',
-            'rating.min' => '評価は1以上にしてください。',
-            'rating.max' => '評価は5以下にしてください。',
-            'comment.required' => 'コメントを入力してください。',
+            'rating.between' => '評価は1〜5の範囲で入力してください。',
+            'comment.required' => 'レビュー内容を入力してください。',
+            'comment.string' => 'レビュー内容は文字列で入力してください。',
+            'comment.max' => 'レビュー内容は1000文字以内で入力してください。',
         ];
     }
 }

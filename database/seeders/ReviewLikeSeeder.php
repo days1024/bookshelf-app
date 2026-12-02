@@ -17,7 +17,7 @@ class ReviewLikeSeeder extends Seeder
         $reviews = Review::with('user')->get();
 
         foreach ($reviews as $review) {
-            // 自分以外のユーザーを取得
+
             $users = User::where('id', '!=', $review->user_id)
                 ->inRandomOrder()
                 ->take(rand(0, 3))
@@ -25,7 +25,7 @@ class ReviewLikeSeeder extends Seeder
                 ->toArray();
 
             
-            $review->likedUsers()->syncWithoutDetaching($users);
+            $review->likedByUsers()->syncWithoutDetaching($users);
         }
     }
 }
