@@ -1,88 +1,67 @@
-
 # BookShelf
 
-## アプリケーション概要
-
-BookShelfは、書籍の登録・検索・評価・管理ができる読書管理アプリケーションです。
-
-お気に入り登録や読書計画の管理、レビュー機能などを通して、読書記録を効率的に管理できます。
-
-## 主な機能
-
-- **ユーザー認証**
-  - 新規登録
-  - ログイン・ログアウト
-- **書籍管理**
-  - 書籍の登録・詳細表示・編集・削除
-  - 書籍名・著者名による検索
-  - ジャンルによる絞り込み
-  - 並び替え
-  - ISBNによるGoogle Books API検索
-- **お気に入り機能**
-  - 書籍のお気に入り登録・解除
-  - お気に入り一覧表示
-- **レビュー機能**
-  - 書籍の評価・レビュー投稿
-  - レビューの編集・削除
-  - レビューへのいいね
-- **ランキング機能**
-  - 評価の高い書籍をランキング表示
-- **読書計画機能**
-  - 読書計画の登録・編集・削除
-  - 読書状況の管理
-  - 読書完了の記録
-  - スケジューラーによる処理
-- **レポート機能**
-  - 読書・評価に関する情報の表示
-- **通知機能**
-  - 通知一覧の表示
-  - 通知の既読管理
-- **API機能**
-  - 書籍一覧・詳細取得
-  - 書籍の登録・更新・削除
+書籍の管理・レビュー・読書計画を行えるWebアプリケーションです。
 
 ## 使用技術
 
-| 分類 | 技術 |
-|---|---|
-| バックエンド | PHP 8.5 |
-| フレームワーク | Laravel 10 |
-| フロントエンド | HTML / CSS / JavaScript |
-| CSSフレームワーク | Tailwind CSS |
-| データベース | MySQL 8.4 |
-| 開発環境 | Docker / Laravel Sail |
-| 認証 | Laravel Fortify |
-| API認証 | Laravel Sanctum |
-| 外部API | Google Books API |
-| テスト | PHPUnit |
-| コード整形 | Laravel Pint |
+- PHP 8.2
+- Laravel 10
+- MySQL 8.4
+- Docker / Laravel Sail
+- JavaScript
+- Tailwind CSS
+- Vite
+- Google Books API
+
+## 主な機能
+
+- ユーザー登録・ログイン
+- 書籍の登録・編集・削除
+- 書籍の検索・ジャンル別絞り込み・並び替え
+- ISBNによる書籍情報検索（Google Books API）
+- お気に入り登録
+- 書籍レビュー・レビューへのいいね
+- 評価に基づくランキング表示
+- 読書計画の登録・進捗管理
+- 読書レポート
+- 通知機能
+- 書籍情報を取得・操作するREST API
 
 ## ER図
 
 ![ER図](docs/ER図.png)
 
-## Laravel環境構築
+## 環境構築
 
-### 1. リポジトリをクローン
+### 1. 必要な環境
+
+- Git
+- Docker Desktop
+- WSL2（Windowsの場合）
+- Visual Studio Code（任意）
+
+Docker Desktopを起動した状態で、WSL2のターミナルから以下の手順を実行してください。
+
+### 2. リポジトリをclone
 
 ```bash
 git clone https://github.com/days1024/bookshelf-app.git
 cd bookshelf-app
 ```
 
-### 2. Composerの依存関係をインストール
+### 3. Composerの依存関係をインストール
 
 ```bash
-composer install
+docker run --rm -v "$(pwd):/app" -w /app laravelsail/php82-composer:latest composer install
 ```
 
-### 3. 環境変数を設定
+### 4. 環境設定ファイルの作成
 
 ```bash
 cp .env.example .env
 ```
 
-`.env` ファイルを編集し、環境に合わせて設定してください。
+`.env` を開き、以下の項目を確認・設定してください。
 
 ```env
 APP_URL=http://localhost
@@ -95,49 +74,81 @@ DB_USERNAME=sail
 DB_PASSWORD=password
 ```
 
-### 4. Dockerコンテナを起動
+### 5. Dockerコンテナの起動
 
 ```bash
 ./vendor/bin/sail up -d
 ```
 
-### 5. アプリケーションキーを生成
+### 6. アプリケーションキーの作成
 
 ```bash
 ./vendor/bin/sail artisan key:generate
 ```
 
-### 6. データベースのマイグレーション・初期データ登録
+### 7. データベースの作成・初期データの登録
 
 ```bash
 ./vendor/bin/sail artisan migrate --seed
 ```
 
-### 7. npmの依存関係をインストール
+### 8. Node.jsパッケージのインストール
 
 ```bash
 ./vendor/bin/sail npm install
 ```
 
-### 8. Viteを起動
+### 9. フロントエンドのビルド
 
 ```bash
-./vendor/bin/sail npm run dev
+./vendor/bin/sail npm run build
 ```
 
-### 9. スケジューラーを起動
+## Google Books APIの設定
 
-別のターミナルを開き、以下を実行してください。
+ISBN検索機能を利用するには、Google Books APIのAPIキーが必要です。
+
+### 1. Google Cloudでプロジェクトを作成
+
+[Google Cloud Console](https://console.cloud.google.com/) にアクセスし、Googleアカウントでログインします。
+
+新しいプロジェクトを作成するか、既存のプロジェクトを選択してください。
+
+### 2. Books APIを有効化
+
+[Google Books API](https://console.cloud.google.com/apis/library/books.googleapis.com) を開き、使用するプロジェクトを選択して「有効にする」をクリックします。
+
+### 3. APIキーを作成
+
+[認証情報のページ](https://console.cloud.google.com/apis/credentials) を開きます。
+
+1. 「認証情報を作成」をクリック
+2. 「APIキー」を選択
+3. 発行されたAPIキーをコピー
+
+### 4. `.env` にAPIキーを設定
+
+`.env` に以下を追加してください。
+
+```env
+GOOGLE_BOOKS_API_KEY=取得したAPIキー
+```
+
+`取得したAPIキー` の部分は、実際に発行されたAPIキーに置き換えてください。
+
+### 5. 設定を反映
 
 ```bash
-./vendor/bin/sail artisan schedule:work
+./vendor/bin/sail artisan config:clear
 ```
 
-### 10. アプリケーションにアクセス
+これでISBN検索機能を利用できます。
+
+## アプリケーションへのアクセス
 
 ブラウザで以下のURLを開いてください。
 
-http://localhost
+http://localhost/books
 
 ## テスト
 
@@ -147,45 +158,38 @@ http://localhost
 ./vendor/bin/sail artisan test
 ```
 
-カバレッジを確認する場合：
+コードカバレッジを確認する場合：
 
 ```bash
-./vendor/bin/sail artisan test --coverage
+./vendor/bin/sail exec laravel.test ./vendor/bin/phpunit --coverage-text
 ```
 
-## Laravel Pint
+## スケジューラ
 
-コードの自動整形を実行する場合：
+読書計画の処理は毎日午前9時に実行されるよう設定しています。
+
+スケジューラを動作させる場合は、別のターミナルで以下を実行してください。
 
 ```bash
-./vendor/bin/sail pint
+./vendor/bin/sail artisan schedule:work
 ```
 
-## API
+## コンテナの停止・再起動
 
-APIのベースURL：
+停止：
 
-`/api/v1`
+```bash
+./vendor/bin/sail down
+```
 
-| HTTPメソッド | エンドポイント | 内容 |
-|---|---|---|
-| GET | `/api/v1/books` | 書籍一覧取得 |
-| GET | `/api/v1/books/{book}` | 書籍詳細取得 |
-| POST | `/api/v1/books` | 書籍登録（認証必要） |
-| PUT | `/api/v1/books/{book}` | 書籍更新（認証必要） |
-| DELETE | `/api/v1/books/{book}` | 書籍削除（認証必要） |
+起動：
 
-## 外部API
-
-Google Books APIを利用して、ISBNから書籍情報を検索します。
+```bash
+./vendor/bin/sail up -d
+```
 
 ## 注意事項
 
-- Docker Desktopを事前にインストールし、起動してください。
-- `npm run dev` と `schedule:work` は、それぞれ別のターミナルで起動したままにしてください。
-- `.env` は環境に合わせて設定してください。
-- `.env` などの環境固有ファイルはGitにコミットしないでください。
-
-## 作者
-
-坂本昂紀
+- `.env` はGitHubにアップロードしないでください。
+- APIキーは他人に公開しないでください。
+- Google Books APIには利用制限があり、制限に達するとISBN検索ができない場合があります。
