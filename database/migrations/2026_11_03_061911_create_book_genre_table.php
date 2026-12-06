@@ -12,7 +12,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('book_genre', function (Blueprint $table) {
-            $table->id();
             $table->foreignId('book_id')
                 ->constrained()
                 ->cascadeOnDelete();
