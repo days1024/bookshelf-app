@@ -27,6 +27,46 @@
 - 通知機能
 - 書籍情報を取得・操作するREST API
 
+## アプリケーションへのアクセス
+
+Dockerコンテナを起動した状態で、以下のURLにアクセスしてください。
+
+- 書籍一覧（トップ）：http://localhost/books
+- 書籍詳細：http://localhost/books/{book}
+- 書籍登録：http://localhost/books/create
+- 書籍編集：http://localhost/books/{book}/edit
+- ジャンル一覧：http://localhost/genres
+- ジャンル詳細：http://localhost/genres/{genre}
+- ジャンル登録：http://localhost/genres/create
+- ジャンル編集：http://localhost/genres/{genre}/edit
+- レビュー編集：http://localhost/reviews/{review}/edit
+- お気に入り一覧：http://localhost/favorites
+- ランキング：http://localhost/ranking
+- ログイン：http://localhost/login
+- 会員登録：http://localhost/register
+- マイ読書レポート：http://localhost/reports
+- 読書計画一覧：http://localhost/reading-plans
+- 読書計画作成：http://localhost/reading-plans/create
+- 読書計画編集：http://localhost/reading-plans/{plan}/edit
+- 通知一覧：http://localhost/notifications
+
+※ 認証が必要な画面はログイン後に利用できます。
+※ `{book}`、`{genre}`、`{review}`、`{plan}` は各データのIDです。
+
+## APIエンドポイント一覧
+
+書籍情報を取得・登録・更新・削除するREST APIを提供しています。
+
+| HTTPメソッド | エンドポイント | 内容 | 認証 |
+|---|---|---|---|
+| GET | `/api/v1/books` | 書籍一覧の取得・検索・ページネーション | 不要 |
+| GET | `/api/v1/books/{book}` | 書籍詳細の取得 | 不要 |
+| POST | `/api/v1/books` | 書籍の新規登録 | 必要 |
+| PUT | `/api/v1/books/{book}` | 書籍情報の更新 | 必要 |
+| DELETE | `/api/v1/books/{book}` | 書籍の削除 | 必要 |
+
+※ 書籍の登録・更新・削除には、Laravel Sanctumによる認証が必要です。
+
 ## ER図
 
 ![ER図](docs/ER図.png)
@@ -193,3 +233,8 @@ http://localhost/books
 - `.env` はGitHubにアップロードしないでください。
 - APIキーは他人に公開しないでください。
 - Google Books APIには利用制限があり、制限に達するとISBN検索ができない場合があります。
+
+
+## 作成者
+
+GitHub: [days1024](https://github.com/days1024)
